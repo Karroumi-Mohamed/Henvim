@@ -836,7 +836,8 @@ require('lazy').setup({
       keymap = {
         preset = 'default',
         -- Custom keymaps
-        ['<C-l>'] = { 'select_and_accept' }, -- Accept with Ctrl+L
+        ['<S-CR>'] = { 'select_and_accept', 'fallback' }, -- Accept completion with Shift+Enter
+        ['<C-l>'] = {},
         ['<C-y>'] = {}, -- Disable default accept key
       },
 
@@ -991,6 +992,7 @@ require('lazy').setup({
   },
   { -- Highlight, edit, and navigate code
     'nvim-treesitter/nvim-treesitter',
+    branch = 'master',
     build = ':TSUpdate',
     main = 'nvim-treesitter.configs', -- Sets main module to use for opts
     -- [[ Configure Treesitter ]] See `:help nvim-treesitter`
