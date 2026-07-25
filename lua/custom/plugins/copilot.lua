@@ -18,5 +18,16 @@ return {
       replace_keycodes = false,
       silent = true,
     })
+
+    -- Toggle Copilot on/off with <leader>tc ([T]oggle [C]opilot)
+    vim.keymap.set('n', '<leader>tc', function()
+      if vim.fn['copilot#Enabled']() == 1 then
+        vim.cmd 'Copilot disable'
+        vim.notify('Copilot disabled', vim.log.levels.INFO)
+      else
+        vim.cmd 'Copilot enable'
+        vim.notify('Copilot enabled', vim.log.levels.INFO)
+      end
+    end, { desc = '[T]oggle [C]opilot' })
   end,
 }
